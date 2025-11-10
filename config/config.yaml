@@ -1,0 +1,51 @@
+# Smart Data AI Configuration
+
+# LLM Configuration
+llm:
+  provider: openai  # openai, anthropic
+  openai:
+    model: gpt-4
+    temperature: 0.7
+    max_tokens: 1000
+  anthropic:
+    model: claude-3-opus-20240229
+    temperature: 0.7
+    max_tokens: 1000
+
+# MCP Configuration
+mcp:
+  enabled: true
+  server_url: http://localhost:8000
+  api_key: ${MCP_API_KEY}
+
+# Vector Store Configuration
+vector_store:
+  provider: chroma  # chroma, pinecone, faiss
+  chroma:
+    persist_dir: ./chroma_db
+    collection_name: smart_data_ai
+  pinecone:
+    api_key: ${PINECONE_API_KEY}
+    environment: us-east-1
+    index_name: smart-data-ai
+
+# Data Processing
+data_processing:
+  auto_clean: true
+  auto_features: true
+  outlier_detection: true
+  missing_value_strategy: auto  # auto, mean, median, mode, drop
+
+# RAG Configuration
+rag:
+  enabled: true
+  top_k: 5
+  chunk_size: 1000
+  chunk_overlap: 200
+
+# Logging
+logging:
+  level: INFO
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: logs/smart_data_ai.log
+
